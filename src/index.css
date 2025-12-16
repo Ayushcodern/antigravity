@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Vibrant Social Learning Palette - Enhanced Contrast */
+    --background: 260 25% 97%;
+    --foreground: 260 40% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 260 40% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 260 40% 12%;
+
+    /* Primary - Vibrant Purple (slightly deeper) */
+    --primary: 270 75% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 270 90% 70%;
+
+    /* Secondary - Electric Blue */
+    --secondary: 210 85% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Accent - Hot Pink */
+    --accent: 330 85% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Highlight - Warm Orange */
+    --highlight: 25 90% 52%;
+    --highlight-foreground: 0 0% 100%;
+
+    /* Success - Teal (softer, not harsh green) */
+    --success: 165 55% 42%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning - Golden Yellow */
+    --warning: 42 90% 50%;
+    --warning-foreground: 42 100% 12%;
+
+    --muted: 260 15% 90%;
+    --muted-foreground: 260 15% 40%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 260 20% 85%;
+    --input: 260 20% 85%;
+    --ring: 270 75% 55%;
+
+    --radius: 1rem;
+
+    /* Gradients - More vibrant */
+    --gradient-primary: linear-gradient(135deg, hsl(270, 75%, 55%), hsl(210, 85%, 50%));
+    --gradient-accent: linear-gradient(135deg, hsl(330, 85%, 55%), hsl(25, 90%, 52%));
+    --gradient-success: linear-gradient(135deg, hsl(165, 55%, 42%), hsl(180, 50%, 45%));
+    --gradient-hero: linear-gradient(145deg, hsl(270, 75%, 55%), hsl(330, 85%, 55%), hsl(25, 90%, 52%));
+    --gradient-card: linear-gradient(180deg, hsl(0, 0%, 100%), hsl(260, 25%, 97%));
+    --gradient-bg: linear-gradient(180deg, hsl(260, 30%, 96%), hsl(270, 25%, 93%));
+
+    /* Shadows - Softer, more refined */
+    --shadow-card: 0 4px 20px -4px hsl(270 60% 50% / 0.15);
+    --shadow-button: 0 4px 16px -3px hsl(270 75% 55% / 0.35);
+    --shadow-glow: 0 0 30px hsl(270 90% 70% / 0.25);
+    --shadow-success: 0 4px 16px -3px hsl(165 55% 42% / 0.35);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 260 30% 8%;
+    --foreground: 260 20% 95%;
+
+    --card: 260 30% 12%;
+    --card-foreground: 260 20% 95%;
+
+    --popover: 260 30% 12%;
+    --popover-foreground: 260 20% 95%;
+
+    --primary: 270 80% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 90% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 330 90% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --highlight: 25 95% 60%;
+    --highlight-foreground: 0 0% 100%;
+
+    --success: 160 70% 50%;
+    --success-foreground: 0 0% 100%;
+
+    --muted: 260 25% 18%;
+    --muted-foreground: 260 15% 60%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 260 25% 20%;
+    --input: 260 25% 20%;
+    --ring: 270 80% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background: var(--gradient-bg);
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+  
+  .gradient-success {
+    background: var(--gradient-success);
+  }
+  
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .shadow-button {
+    box-shadow: var(--shadow-button);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-success {
+    box-shadow: var(--shadow-success);
+  }
+
+  .text-gradient {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Keyframe Animations */
+@keyframes bounce-in {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(270 80% 60% / 0.3); }
+  50% { box-shadow: 0 0 40px hsl(270 80% 60% / 0.6); }
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-up {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+@keyframes success-pop {
+  0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+  60% { transform: scale(1.2) rotate(10deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes progress-fill {
+  0% { width: 0%; }
+  100% { width: var(--progress-width); }
+}
+
+@keyframes streak-fire {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); filter: brightness(1.2); }
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.animate-wiggle {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out;
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+.animate-success-pop {
+  animation: success-pop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.animate-streak-fire {
+  animation: streak-fire 1s ease-in-out infinite;
+}
+
+/* Confetti particle */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confetti-fall 3s linear forwards;
+  z-index: 100;
+}
+
+/* Sparkle effect */
+.sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: hsl(45, 100%, 60%);
+  border-radius: 50%;
+  animation: sparkle 1s ease-in-out infinite;
+}
